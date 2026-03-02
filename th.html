@@ -6,6 +6,68 @@
     <title>Document</title>
   </head>
   <body>
-    <script src="./th.js"></script>
+    <script>
+      let products = [
+        {
+          id: "P01",
+          name: "Laptop MacBook Pro M3",
+          price: 2000,
+          category: "laptop",
+          inStock: true,
+        },
+        {
+          id: "P02",
+          name: "chuột không dây Logitech",
+          price: 45,
+          category: "phụ kiện",
+          inStock: true,
+        },
+        {
+          id: "P03",
+          name: "bàn phím cơ Keychron",
+          price: 95,
+          category: "phụ kiện",
+          inStock: false,
+        },
+        {
+          id: "P04",
+          name: "màn hình Dell UltraSharp",
+          price: 450,
+          category: "màn hình",
+          inStock: true,
+        },
+        {
+          id: "P05",
+          name: "Tai nghe Sony Wh-1000XM5",
+          price: 350,
+          category: "phụ kiện",
+          inStock: true,
+        },
+      ];
+      const filter = (products) => {
+        let search = products.filter((product) => product.inStock === true);
+        console.table(search);
+      };
+      filter(products);
+
+      const searchPk = (products, fileCategory) => {
+        let searchProduct = products.filter(
+          (product) => product.category === fileCategory,
+        );
+        console.table(
+          searchProduct === undefined ? "Không tìm thấy" : searchProduct,
+        );
+      };
+      searchPk(products, "phụ kiện");
+
+      let total = 0;
+      for (let i = 0; i < products.length; i++) {
+        if (products[i].inStock === true) {
+          total += products[i].price;
+        }
+      }
+      console.log("Tổng giá trị các mặt hàng còn trong kho:", total);
+    </script>
   </body>
 </html>
+
